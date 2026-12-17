@@ -1,0 +1,11 @@
+Bluefern Ltd is an online retailer founded in 2019 in Leeds by Priya Shah and Tom Ellery. It sells electronics, home and kitchen goods, apparel, books, sports equipment and garden products through its website to customers in the United Kingdom and the United States.
+
+Bluefern's head office is at 14 Wharf Street, Leeds, and its warehouse and returns centre is in Avonmouth, Bristol. All orders are picked, packed and shipped from the Bristol warehouse, and all returned items are sent back there.
+
+Bluefern employs about 60 people. The product team is called Lantern, the customer support desk is called Harbor, the platform engineering team is called Ember, and the warehouse team is called Anchor. Teams are named by function rather than by seniority.
+
+All prices on the Bluefern website and in the shop database are in pounds sterling (GBP), including prices charged to customers in the United States.
+
+Bluefern's mission is to sell well-made everyday products at fair prices and to make returns painless. Its three company values are: be straightforward with customers, fix problems the first time, and leave things better than you found them.
+
+The company mascot is a stuffed fox named Bramble, who sits on the reception desk at the Leeds office. Board meeting minutes are stored in the shared drive under 'Governance'.

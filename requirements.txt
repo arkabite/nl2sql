@@ -1,1 +1,22 @@
-rich
+# Pinned to the versions installed in venv/ (Python 3.12).
+
+# API
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+python-dotenv==1.2.4
+
+# LLM + databases
+google-genai==3.2.0
+SQLAlchemy==2.1.8
+sqlmodel==0.0.49
+psycopg[binary]==3.3.9
+pgvector==0.5.1
+
+# Frontend
+streamlit==1.68.0
+pandas==3.1.2
+requests==2.34.2
+
+# Eval
+PyYAML==6.0.5

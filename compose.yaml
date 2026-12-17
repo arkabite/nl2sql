@@ -1,0 +1,47 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}     # read from .env
+      POSTGRES_DB: rag
+    volumes:
+      - pgdata:/var/lib/postgresql/data           # named volume = the data
+      - ./db-init:/docker-entrypoint-initdb.d:ro  # first-start scripts
+      - ./seed:/seed:ro                           # so \i can find the seed
+    ports:
+      - "5434:5432"          # optional; 5433 is taken by rag-pg
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    image: company-assistant
+    env_file: .env                                 # GEMINI_API_KEY etc.
+    environment:                                   # these override .env
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/rag
+      SHOP_URL: postgresql+psycopg://reader:reader@db:5432/shop
+    volumes:
+      - ./Knowledge:/app/Knowledge:ro              # edit docs without rebuilding
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy                 # wait until Postgres is ready
+
+  ui:
+    image: company-assistant                       # same image, different command
+    command: ["streamlit", "run", "streamlit_app.py",
+              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      API_URL: http://api:8000                     # service name, not localhost
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
